@@ -11,8 +11,11 @@ A Udacity course project: an LLM trip-planning agent for the fictional city of A
 
 ## Running
 
-- Dependencies are pinned in a `%pip install` cell: `json-repair==0.47.1 numexpr==2.11.0 openai==1.74.0 pandas==2.3.0 pydantic==2.11.7 python-dotenv==1.1.0`.
-- The OpenAI client points to the Vocareum proxy (`base_url="https://openai.vocareum.com/v1"`) and needs an API key. Comment out `base_url` to use OpenAI directly. The default model is `gpt-4.1-mini` (the `OpenAIModel` enum).
+- Use the Python 3.12 venv in `.venv`; the pinned pandas has no wheels for the system Python 3.15. Create it with `uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt`. The Jupyter kernel is named `agentsville`.
+- Dependencies are pinned in `requirements.txt`, which mirrors the notebook's `%pip install` cell.
+- The OpenAI client points to the Vocareum proxy (`base_url="https://openai.vocareum.com/v1"`) and reads `OPENAI_API_KEY` from `.env` (template in `.env.example`). Comment out `base_url` to use OpenAI directly. The default model is `gpt-4.1-mini` (the `OpenAIModel` enum).
+- Run headless with `.venv/bin/jupyter nbconvert --to notebook --execute --inplace project.ipynb`. This makes real API calls and spends credit.
+- The repo is **public**. Before committing, grep the notebook, including its outputs, for `voc-`/`sk-` keys.
 - In the Udacity workspace, the notebook adds `/workspace` to `sys.path` so it can import `project_lib`.
 - There is no test suite. `do_chat_completion` has a doctest (`python -m doctest project_lib.py`), and the notebook checks itself with inline `assert`s and ✅/❌ prints.
 
